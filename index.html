@@ -18,6 +18,10 @@
       --ink-70s: #23140b;
       --cream-70s: #fff3dc;
       --shadow-70s: #7e2606;
+      --mustard-70s: #f0b429;
+      --olive-70s: #5b7542;
+      --purple-70s: #5b21b6;
+      --danger-70s: #b91c1c;
     }
 
     html, body {
@@ -86,6 +90,29 @@
       border: 3px solid var(--ink-70s);
       box-shadow: 0 6px 0 var(--ink-70s);
     }
+
+    /* 1970s newspaper coupon starburst badge */
+    .starburst-btn {
+      transform: rotate(-10deg);
+      transition: transform 160ms ease, filter 160ms ease;
+      filter: drop-shadow(0 6px 0 rgba(35, 20, 11, 0.55));
+    }
+
+    .starburst-btn:hover {
+      transform: rotate(-5deg) scale(1.07);
+    }
+
+    .starburst-btn:active {
+      transform: rotate(-8deg) scale(0.97);
+    }
+
+    /* Retro chart modal card */
+    .modal-card-70s {
+      background-color: #faf3e0;
+      color: #2d160b;
+      border: 4px solid #2d160b;
+      box-shadow: 0 10px 0 #2d160b;
+    }
   </style>
 </head>
 <body class="retro-grain relative flex min-h-screen w-full items-center justify-center p-6 select-none">
@@ -101,9 +128,9 @@
       class="corner-btn-70s flex h-13 w-13 items-center justify-center rounded-2xl p-3 cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#fff3dc]/60"
     >
       <span class="flex w-6 flex-col gap-1.5" aria-hidden="true">
-        <span class="block h-[3.5px] w-full rounded-full bg-[#23140b]"></span>
-        <span class="block h-[3.5px] w-full rounded-full bg-[#23140b]"></span>
-        <span class="block h-[3.5px] w-full rounded-full bg-[#23140b]"></span>
+        <span class="block h-1 w-full rounded-full bg-[#23140b]"></span>
+        <span class="block h-1 w-full rounded-full bg-[#23140b]"></span>
+        <span class="block h-1 w-full rounded-full bg-[#23140b]"></span>
       </span>
     </button>
 
@@ -111,27 +138,57 @@
       id="menuPopover"
       role="dialog"
       aria-label="Menu"
-      class="panel-70s hidden min-w-[180px] rounded-2xl px-5 py-4 text-center"
+      class="panel-70s hidden w-60 rounded-2xl overflow-hidden text-left"
     >
-      <div class="flex items-center justify-between gap-4">
-        <span class="text-lg font-bold tracking-wide lowercase">nothing here</span>
+      <div class="flex items-center justify-between border-b-2 border-[#23140b]/20 bg-[#23140b]/5 px-4 py-2.5">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#23140b]/70">Menu</span>
         <button
           id="closeMenuBtn"
           type="button"
           aria-label="Close menu"
-          class="rounded-lg px-2 py-0.5 text-sm font-bold hover:bg-[#23140b]/10 cursor-pointer"
+          class="rounded-lg px-2 py-0.5 text-base font-bold leading-none hover:bg-[#23140b]/10 cursor-pointer"
         >
           ×
         </button>
       </div>
+      <div class="divide-y divide-[#23140b]/15 text-base font-bold lowercase">
+        <div class="px-4 py-3 text-[#23140b]">get up</div>
+        <div class="px-4 py-3 text-[#23140b]">go talk to a human</div>
+      </div>
     </div>
   </div>
 
-  <!-- Centerpiece: Title + Tactile "click here" Action -->
+  <!-- Centerpiece: Title + Starburst Coupon + Tactile "click here" Action -->
   <main class="flex w-full max-w-4xl flex-col items-center justify-center text-center">
-    <h1 class="title-70s text-5xl sm:text-7xl md:text-8xl mb-10 sm:mb-12">
-      The 1970 Project
-    </h1>
+    <div class="relative inline-block mb-10 sm:mb-12">
+      <!-- Tilted Mustard-Yellow Newspaper Coupon Starburst Badge -->
+      <button
+        id="chartBadgeBtn"
+        type="button"
+        aria-label="Open very important AI generated chart"
+        aria-haspopup="dialog"
+        aria-controls="chartModal"
+        class="starburst-btn absolute -top-20 -left-4 sm:-top-16 sm:-left-28 md:-left-36 z-20 flex h-28 w-28 sm:h-36 sm:w-36 items-center justify-center cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#fff3dc]/70 rounded-full"
+      >
+        <svg viewBox="0 0 160 160" class="absolute inset-0 h-full w-full" aria-hidden="true">
+          <polygon
+            points="80,4 95,27 122,18 122,45 148,53 134,77 154,96 128,108 134,135 107,132 96,156 75,140 53,154 45,128 19,130 27,104 4,90 25,73 14,48 41,44 43,17 67,29"
+            fill="#f0b429"
+            stroke="#2d160b"
+            stroke-width="3.5"
+            stroke-dasharray="7 4"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="relative z-10 px-3 text-[10px] sm:text-xs font-bold uppercase leading-tight tracking-tight text-[#2d160b]">
+          Very<br />Important<br />AI Generated<br />Chart!
+        </span>
+      </button>
+
+      <h1 class="title-70s text-5xl sm:text-7xl md:text-8xl">
+        The 1970 Project
+      </h1>
+    </div>
 
     <div class="flex min-h-[84px] items-center justify-center">
       <button
@@ -160,7 +217,7 @@
       id="chatPopover"
       role="dialog"
       aria-label="Chat"
-      class="panel-70s hidden min-w-[180px] rounded-2xl px-5 py-4 text-center"
+      class="panel-70s hidden min-w-[140px] rounded-2xl px-5 py-4 text-center"
     >
       <div class="flex items-center justify-between gap-4">
         <span class="text-lg font-bold tracking-wide lowercase">nope</span>
@@ -198,6 +255,174 @@
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
       </svg>
     </button>
+  </div>
+
+  <!-- Chart Modal Overlay -->
+  <div
+    id="chartModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="chartModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#23140b]/60 p-4 sm:p-6 backdrop-blur-[2px]"
+  >
+    <div class="modal-card-70s relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl p-6 sm:p-9">
+      <!-- Circular Mustard-Yellow Close Button -->
+      <button
+        id="closeChartModalBtn"
+        type="button"
+        aria-label="Close chart modal"
+        class="absolute top-4 right-4 sm:top-5 sm:right-5 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-[#2d160b] bg-[#f0b429] text-xl font-bold text-[#2d160b] shadow-[0_3px_0_#2d160b] transition-transform hover:scale-105 active:translate-y-0.5 active:shadow-[0_1px_0_#2d160b] cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#f0b429]/50"
+      >
+        ×
+      </button>
+
+      <!-- Modal Header -->
+      <header class="pr-12 mb-6 sm:mb-8">
+        <h2
+          id="chartModalTitle"
+          class="text-3xl sm:text-5xl font-bold tracking-tight text-[#2d160b]"
+          style="font-family: 'Shrikhand', 'Fredoka', cursive, sans-serif;"
+        >
+          The 1970 Project
+        </h2>
+        <p class="mt-2 text-base sm:text-xl font-semibold text-[#2d160b]/85">
+          We all make mistakes—what if we just decided to take this one back?
+        </p>
+      </header>
+
+      <!-- Responsive Two-Column Content -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+        <!-- Left Column: Narrative -->
+        <div class="md:col-span-5 text-base sm:text-lg leading-relaxed font-semibold text-[#2d160b]">
+          <p>
+            On <strong class="font-bold">January 1, 1983</strong>, the Internet was born with the first TCP/IP transmission—sparking an era of <strong class="font-bold">exponential progress</strong> that laid the foundation for today’s <strong class="font-bold">AI revolution</strong>.
+          </p>
+        </div>
+
+        <!-- Right Column: Inline SVG Chart -->
+        <div class="md:col-span-7 w-full">
+          <svg
+            viewBox="0 0 560 380"
+            class="w-full h-auto rounded-2xl border-2 border-[#2d160b]/15 bg-[#fffaf0]"
+            role="img"
+            aria-label="Chart showing human progress before the internet continuing steadily along a dashed green line, versus exponential internet growth leading to hyperbolic AI progress pointing toward Loss of Control and Human Extinction."
+          >
+            <defs>
+              <!-- Axis arrowhead (dark brown) -->
+              <marker id="arrow-ink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2d160b" />
+              </marker>
+              <!-- Olive green arrowhead -->
+              <marker id="arrow-olive" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#5b7542" />
+              </marker>
+              <!-- Deep purple arrowhead -->
+              <marker id="arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#5b21b6" />
+              </marker>
+            </defs>
+
+            <!-- Subtle Grid Lines -->
+            <g stroke="#e6d8bd" stroke-width="1">
+              <line x1="65" y1="60" x2="520" y2="60" />
+              <line x1="65" y1="115" x2="520" y2="115" />
+              <line x1="65" y1="170" x2="520" y2="170" />
+              <line x1="65" y1="225" x2="520" y2="225" />
+              <line x1="65" y1="280" x2="520" y2="280" />
+              <line x1="140" y1="30" x2="140" y2="335" />
+              <line x1="225" y1="30" x2="225" y2="335" />
+              <line x1="310" y1="30" x2="310" y2="335" />
+              <line x1="395" y1="30" x2="395" y2="335" />
+              <line x1="480" y1="30" x2="480" y2="335" />
+            </g>
+
+            <!-- Axes -->
+            <line x1="65" y1="335" x2="65" y2="28" stroke="#2d160b" stroke-width="2.5" marker-end="url(#arrow-ink)" />
+            <line x1="65" y1="335" x2="525" y2="335" stroke="#2d160b" stroke-width="2.5" marker-end="url(#arrow-ink)" />
+
+            <!-- Axis Labels -->
+            <text x="26" y="185" transform="rotate(-90 26 185)" text-anchor="middle" font-size="13" font-weight="700" fill="#2d160b">
+              Human Progress
+            </text>
+            <text x="502" y="362" text-anchor="middle" font-size="13" font-weight="700" fill="#2d160b">
+              Time
+            </text>
+
+            <!-- Vertical Reference Line: January 1, 1983 -->
+            <line x1="225" y1="292" x2="225" y2="335" stroke="#2d160b" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.65" />
+            <text x="225" y="352" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2d160b">
+              January 1, 1983
+            </text>
+            <text x="225" y="367" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2d160b" opacity="0.8">
+              Birth of the Internet
+            </text>
+
+            <!-- Vertical Dotted Guide: AI Era -->
+            <line x1="365" y1="205" x2="365" y2="335" stroke="#5b21b6" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.55" />
+            <text x="365" y="352" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">
+              AI Era
+            </text>
+
+            <!-- Pre-Internet Progress Line: origin (65, 335) -> Jan 1, 1983 (225, 292) -->
+            <!-- Slope dy/dx = -43/160 = -0.26875 -->
+            <line x1="65" y1="335" x2="225" y2="292" stroke="#2d160b" stroke-width="3.5" stroke-linecap="round" />
+            <text x="148" y="286" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2d160b">
+              Human Progress
+            </text>
+            <text x="148" y="299" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2d160b">
+              Before the Internet
+            </text>
+
+            <!-- Continuation Line (EXACT SAME SLOPE, ending at x=414 to align with purple arrow): (225, 292) -> (414, 241.21) -->
+            <line x1="225" y1="292" x2="414" y2="241.21" stroke="#5b7542" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arrow-olive)" />
+            <text x="428" y="238" text-anchor="start" font-size="11" font-weight="700" fill="#5b7542">
+              Progress and
+            </text>
+            <text x="428" y="252" text-anchor="start" font-size="11" font-weight="700" fill="#5b7542">
+              Human Thriving
+            </text>
+
+            <!-- Internet Era (Exponential Curve): burnt-orange -->
+            <path d="M 225 292 Q 315 270 365 205" fill="none" stroke="#c84b17" stroke-width="4" stroke-linecap="round" />
+            <text x="292" y="232" text-anchor="middle" font-size="11" font-weight="700" fill="#c84b17">
+              The Internet Era
+            </text>
+            <text x="292" y="246" text-anchor="middle" font-size="10.5" font-weight="600" fill="#c84b17">
+              (Exponential)
+            </text>
+
+            <!-- Jan 1, 1983 Anchor Dot -->
+            <circle cx="225" cy="292" r="5" fill="#faf3e0" stroke="#2d160b" stroke-width="2.5" />
+
+            <!-- General AI (Hyperbolic Curve): purple arrow pointing TOWARD future red dots -->
+            <path d="M 365 205 Q 402 152 414 102" fill="none" stroke="#5b21b6" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow-purple)" />
+            <text x="432" y="138" text-anchor="start" font-size="11" font-weight="700" fill="#5b21b6">
+              General AI
+            </text>
+            <text x="432" y="152" text-anchor="start" font-size="10.5" font-weight="600" fill="#5b21b6">
+              (Hyperbolic)
+            </text>
+
+            <!-- AI Revolution Dot -->
+            <circle cx="365" cy="205" r="5.5" fill="#c84b17" stroke="#2d160b" stroke-width="2" />
+            <text x="353" y="192" text-anchor="end" font-size="11" font-weight="700" fill="#2d160b">
+              AI Revolution
+            </text>
+
+            <!-- Future Risk Dots (above the purple arrowhead) -->
+            <circle cx="418" cy="70" r="6" fill="#b91c1c" stroke="#2d160b" stroke-width="1.5" />
+            <text x="432" y="74" text-anchor="start" font-size="11.5" font-weight="700" fill="#b91c1c">
+              Loss of Control
+            </text>
+
+            <circle cx="420" cy="40" r="6" fill="#b91c1c" stroke="#2d160b" stroke-width="1.5" />
+            <text x="434" y="44" text-anchor="start" font-size="11.5" font-weight="700" fill="#b91c1c">
+              Human Extinction
+            </text>
+          </svg>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -265,7 +490,36 @@
           setChatOpen(false);
         });
 
-        // Dismiss popovers on outside click or Escape
+        // Chart modal open / close
+        const chartBadgeBtn = document.getElementById('chartBadgeBtn');
+        const chartModal = document.getElementById('chartModal');
+        const closeChartModalBtn = document.getElementById('closeChartModalBtn');
+
+        function setChartModalOpen(isOpen) {
+          chartModal.classList.toggle('hidden', !isOpen);
+          chartModal.classList.toggle('flex', isOpen);
+          if (isOpen) {
+            setMenuOpen(false);
+            setChatOpen(false);
+          }
+        }
+
+        chartBadgeBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setChartModalOpen(true);
+        });
+
+        closeChartModalBtn.addEventListener('click', function () {
+          setChartModalOpen(false);
+        });
+
+        chartModal.addEventListener('click', function (e) {
+          if (e.target === chartModal) {
+            setChartModalOpen(false);
+          }
+        });
+
+        // Dismiss popovers & modal on outside click or Escape
         document.addEventListener('click', function (e) {
           if (!menuPopover.contains(e.target) && !menuBtn.contains(e.target)) {
             setMenuOpen(false);
@@ -279,6 +533,7 @@
           if (e.key === 'Escape') {
             setMenuOpen(false);
             setChatOpen(false);
+            setChartModalOpen(false);
           }
         });
       } catch (err) {
