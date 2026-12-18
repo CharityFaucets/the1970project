@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 1970 Project</title>
+  <!-- Load Tailwind CSS for layout and responsive spacing -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load bubbly 1970s display typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Shrikhand&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Full single-color 1970s burnt orange / tangerine saturation */
+    :root {
+      --bg-70s: #d9531e;
+      --ink-70s: #23140b;
+      --cream-70s: #fff3dc;
+      --shadow-70s: #7e2606;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      background-color: var(--bg-70s);
+      color: var(--ink-70s);
+      font-family: 'Fredoka', 'Shrikhand', ui-rounded, system-ui, sans-serif;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Subtle analog paper grain without breaking single-color saturation */
+    .retro-grain {
+      background-image: radial-gradient(rgba(35, 20, 11, 0.06) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    /* Bubbly 1970s display title */
+    .title-70s {
+      font-family: 'Shrikhand', 'Fredoka', cursive, sans-serif;
+      color: var(--cream-70s);
+      text-shadow:
+        0 4px 0 var(--shadow-70s),
+        0 9px 0 rgba(35, 20, 11, 0.45);
+      letter-spacing: 0.01em;
+      line-height: 1.05;
+    }
+
+    /* Tactile chunky 1970s button */
+    .btn-70s {
+      background-color: var(--cream-70s);
+      color: var(--ink-70s);
+      border: 4px solid var(--ink-70s);
+      box-shadow: 0 7px 0 var(--ink-70s);
+      transition: transform 90ms ease, box-shadow 90ms ease, background-color 150ms ease;
+    }
+
+    .btn-70s:hover {
+      background-color: #ffffff;
+    }
+
+    .btn-70s:active {
+      transform: translateY(5px);
+      box-shadow: 0 2px 0 var(--ink-70s);
+    }
+
+    /* Corner icon buttons */
+    .corner-btn-70s {
+      background-color: var(--cream-70s);
+      color: var(--ink-70s);
+      border: 3px solid var(--ink-70s);
+      box-shadow: 0 4px 0 var(--ink-70s);
+      transition: transform 90ms ease, box-shadow 90ms ease;
+    }
+
+    .corner-btn-70s:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink-70s);
+    }
+
+    /* Popover / overlay panels */
+    .panel-70s {
+      background-color: var(--cream-70s);
+      color: var(--ink-70s);
+      border: 3px solid var(--ink-70s);
+      box-shadow: 0 6px 0 var(--ink-70s);
+    }
+  </style>
+</head>
+<body class="retro-grain relative flex min-h-screen w-full items-center justify-center p-6 select-none">
+
+  <!-- Top-Right 3-Bar Menu Button & Popover -->
+  <div class="fixed top-5 right-5 z-30 flex flex-col items-end gap-3">
+    <button
+      id="menuBtn"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="menuPopover"
+      class="corner-btn-70s flex h-13 w-13 items-center justify-center rounded-2xl p-3 cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#fff3dc]/60"
+    >
+      <span class="flex w-6 flex-col gap-1.5" aria-hidden="true">
+        <span class="block h-[3.5px] w-full rounded-full bg-[#23140b]"></span>
+        <span class="block h-[3.5px] w-full rounded-full bg-[#23140b]"></span>
+        <span class="block h-[3.5px] w-full rounded-full bg-[#23140b]"></span>
+      </span>
+    </button>
+
+    <div
+      id="menuPopover"
+      role="dialog"
+      aria-label="Menu"
+      class="panel-70s hidden min-w-[180px] rounded-2xl px-5 py-4 text-center"
+    >
+      <div class="flex items-center justify-between gap-4">
+        <span class="text-lg font-bold tracking-wide lowercase">nothing here</span>
+        <button
+          id="closeMenuBtn"
+          type="button"
+          aria-label="Close menu"
+          class="rounded-lg px-2 py-0.5 text-sm font-bold hover:bg-[#23140b]/10 cursor-pointer"
+        >
+          ×
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Centerpiece: Title + Tactile "click here" Action -->
+  <main class="flex w-full max-w-4xl flex-col items-center justify-center text-center">
+    <h1 class="title-70s text-5xl sm:text-7xl md:text-8xl mb-10 sm:mb-12">
+      The 1970 Project
+    </h1>
+
+    <div class="flex min-h-[84px] items-center justify-center">
+      <button
+        id="clickHereBtn"
+        type="button"
+        class="btn-70s rounded-full px-10 py-4 sm:px-14 sm:py-5 text-2xl sm:text-3xl font-bold lowercase tracking-wide cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#fff3dc]/60"
+      >
+        click here
+      </button>
+
+      <p
+        id="nothingHappensText"
+        role="status"
+        aria-live="polite"
+        class="hidden text-2xl sm:text-4xl font-bold lowercase tracking-wide text-[#fff3dc]"
+        style="text-shadow: 0 3px 0 var(--shadow-70s);"
+      >
+        nothing happens
+      </p>
+    </div>
+  </main>
+
+  <!-- Bottom-Right Chat Icon Button & Popover -->
+  <div class="fixed bottom-5 right-5 z-30 flex flex-col items-end gap-3">
+    <div
+      id="chatPopover"
+      role="dialog"
+      aria-label="Chat"
+      class="panel-70s hidden min-w-[180px] rounded-2xl px-5 py-4 text-center"
+    >
+      <div class="flex items-center justify-between gap-4">
+        <span class="text-lg font-bold tracking-wide lowercase">no one here</span>
+        <button
+          id="closeChatBtn"
+          type="button"
+          aria-label="Close chat"
+          class="rounded-lg px-2 py-0.5 text-sm font-bold hover:bg-[#23140b]/10 cursor-pointer"
+        >
+          ×
+        </button>
+      </div>
+    </div>
+
+    <button
+      id="chatBtn"
+      type="button"
+      aria-label="Open chat"
+      aria-expanded="false"
+      aria-controls="chatPopover"
+      class="corner-btn-70s flex h-13 w-13 items-center justify-center rounded-2xl p-3 cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#fff3dc]/60"
+    >
+      <!-- Minimal 70s chat bubble SVG -->
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="h-6 w-6"
+        aria-hidden="true"
+      >
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        // Centerpiece "click here" -> "nothing happens" -> home state
+        const clickHereBtn = document.getElementById('clickHereBtn');
+        const nothingHappensText = document.getElementById('nothingHappensText');
+        let resetTimer = null;
+
+        clickHereBtn.addEventListener('click', function () {
+          if (resetTimer) {
+            clearTimeout(resetTimer);
+          }
+
+          clickHereBtn.classList.add('hidden');
+          nothingHappensText.classList.remove('hidden');
+
+          resetTimer = setTimeout(function () {
+            nothingHappensText.classList.add('hidden');
+            clickHereBtn.classList.remove('hidden');
+            resetTimer = null;
+          }, 2000);
+        });
+
+        // Top-right 3-bar menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const menuPopover = document.getElementById('menuPopover');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+
+        function setMenuOpen(isOpen) {
+          menuPopover.classList.toggle('hidden', !isOpen);
+          menuBtn.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        menuBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = menuPopover.classList.contains('hidden');
+          setMenuOpen(isOpen);
+          if (isOpen) setChatOpen(false);
+        });
+
+        closeMenuBtn.addEventListener('click', function () {
+          setMenuOpen(false);
+        });
+
+        // Bottom-right chat toggle
+        const chatBtn = document.getElementById('chatBtn');
+        const chatPopover = document.getElementById('chatPopover');
+        const closeChatBtn = document.getElementById('closeChatBtn');
+
+        function setChatOpen(isOpen) {
+          chatPopover.classList.toggle('hidden', !isOpen);
+          chatBtn.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        chatBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = chatPopover.classList.contains('hidden');
+          setChatOpen(isOpen);
+          if (isOpen) setMenuOpen(false);
+        });
+
+        closeChatBtn.addEventListener('click', function () {
+          setChatOpen(false);
+        });
+
+        // Dismiss popovers on outside click or Escape
+        document.addEventListener('click', function (e) {
+          if (!menuPopover.contains(e.target) && !menuBtn.contains(e.target)) {
+            setMenuOpen(false);
+          }
+          if (!chatPopover.contains(e.target) && !chatBtn.contains(e.target)) {
+            setChatOpen(false);
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            setMenuOpen(false);
+            setChatOpen(false);
+          }
+        });
+      } catch (err) {
+        console.error('1970 Project interaction error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
