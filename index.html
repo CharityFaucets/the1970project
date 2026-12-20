@@ -113,6 +113,100 @@
       border: 4px solid #2d160b;
       box-shadow: 0 10px 0 #2d160b;
     }
+
+    /* FAQ Scoped styles */
+    .faq-card {
+      width: min(760px, 100%);
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #faf3e0;
+      color: #2d160b;
+      border: 4px solid #2d160b;
+      box-shadow: 0 10px 0 #2d160b;
+      padding: 1.5rem;
+      text-align: left;
+    }
+
+    .faq-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 2px solid #c9beaa;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .faq-kicker {
+      margin: 0 0 0.25rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: #4f6443;
+    }
+
+    .faq-header h2 {
+      margin: 0;
+      font-family: 'Shrikhand', 'Fredoka', cursive, sans-serif;
+      font-size: 2rem;
+      line-height: 1.1;
+      color: #2d160b;
+    }
+
+    .faq-close {
+      background: #f0b429;
+      color: #2d160b;
+      border: 3px solid #2d160b;
+      box-shadow: 0 3px 0 #2d160b;
+      font-weight: 700;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 1.25rem;
+      line-height: 1;
+      transition: transform 90ms ease, box-shadow 90ms ease;
+    }
+
+    .faq-close:hover {
+      transform: scale(1.05);
+    }
+
+    .faq-close:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #2d160b;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .faq-item {
+      background: #fffaf0;
+      border: 1.5px solid #c9beaa;
+      border-left-width: 6px;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1rem;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      color: #2d160b;
+    }
+
+    .faq-item p {
+      margin: 0;
+      line-height: 1.45;
+      color: #2d160b;
+    }
+
+    .faq-accent-rust { border-left-color: #b54524; }
+    .faq-accent-olive { border-left-color: #566e46; }
+    .faq-accent-mustard { border-left-color: #d99b26; }
+    .faq-accent-slate { border-left-color: #2d5563; }
   </style>
 </head>
 <body class="retro-grain relative flex min-h-screen w-full items-center justify-center p-6 select-none">
@@ -151,9 +245,17 @@
           ×
         </button>
       </div>
-      <div class="divide-y divide-[#23140b]/15 text-base font-bold lowercase">
-        <div class="px-4 py-3 text-[#23140b]">get up, go outside</div>
-        <div class="px-4 py-3 text-[#23140b]">life will be better without the internet</div>
+      <div class="divide-y divide-[#23140b]/15 text-base font-bold">
+        <div class="px-4 py-3 text-[#23140b] lowercase">get up, go outside</div>
+        <div class="px-4 py-3 text-[#23140b] lowercase">life will be better without the internet</div>
+        <button
+          id="openFaqBtn"
+          type="button"
+          class="flex w-full items-center justify-between px-4 py-3 text-left text-[#23140b] hover:bg-[#23140b]/10 cursor-pointer"
+        >
+          <span>FAQs</span>
+          <span aria-hidden="true">→</span>
+        </button>
       </div>
     </div>
   </div>
@@ -364,7 +466,6 @@
             </text>
 
             <!-- Pre-Internet Progress Line: origin (65, 335) -> Jan 1, 1983 (225, 292) -->
-            <!-- Slope dy/dx = -43/160 = -0.26875 -->
             <line x1="65" y1="335" x2="225" y2="292" stroke="#2d160b" stroke-width="3.5" stroke-linecap="round" />
             <text x="148" y="286" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2d160b">
               Human Progress
@@ -373,7 +474,7 @@
               Before the Internet
             </text>
 
-            <!-- Continuation Line (EXACT SAME SLOPE, ending at x=414 to align with purple arrow): (225, 292) -> (414, 241.21) -->
+            <!-- Continuation Line (EXACT SAME SLOPE, ending at x=414 to align with purple arrow) -->
             <line x1="225" y1="292" x2="414" y2="241.21" stroke="#5b7542" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arrow-olive)" />
             <text x="428" y="238" text-anchor="start" font-size="11" font-weight="700" fill="#5b7542">
               Progress and
@@ -421,6 +522,57 @@
             </text>
           </svg>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ Modal Overlay -->
+  <div
+    id="faqModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="faqTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#23140b]/60 p-4 sm:p-6 backdrop-blur-[2px]"
+  >
+    <div class="faq-card rounded-3xl">
+      <div class="faq-header">
+        <div>
+          <p class="faq-kicker">FREQUENTLY ASKED QUESTIONS</p>
+          <h2 id="faqTitle">FAQ’s</h2>
+        </div>
+        <button type="button" id="closeFaqBtn" class="faq-close" aria-label="Close FAQs">×</button>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item faq-accent-rust">
+          <h3>Q: How do I find someone at the airport?</h3>
+          <p>Analog phones and airport paging systems still work. Just do a little advanced planning.</p>
+        </article>
+
+        <article class="faq-item faq-accent-olive">
+          <h3>Q: There was a lot of sexism in the 1970’s. Do we have to return to that?</h3>
+          <p>No. This is about unplugging from a dangerous future, not about regressing socially.</p>
+        </article>
+
+        <article class="faq-item faq-accent-mustard">
+          <h3>Q: What will I do without Facebook?</h3>
+          <p>Believe it or not, it was possible to keep in touch with family and friends in an analog world. Phone calls, letters, and visits still work, and are better for your mental health.</p>
+        </article>
+
+        <article class="faq-item faq-accent-olive">
+          <h3>Q: What about advances in medical treatments that have occurred since the ’70’s?</h3>
+          <p>Keep them. This is about unplugging from a dangerous future, not about abandoning accumulated knowledge.</p>
+        </article>
+
+        <article class="faq-item faq-accent-rust">
+          <h3>Q: What about the lack of efficiency involved with giving up the internet?</h3>
+          <p>Yep. So what. An AI future is super efficient, and eliminating humans from the equation will make it even more efficient. Since when has efficiency been the goal of our lives here on earth?</p>
+        </article>
+
+        <article class="faq-item faq-accent-slate">
+          <h3>Q: Was the ’70’s really all that great?</h3>
+          <p>Sure, the ’70’s had its issues, but on every level of human thriving, it surpasses the bleak AI led future we are now facing.</p>
+        </article>
       </div>
     </div>
   </div>
@@ -501,6 +653,7 @@
           if (isOpen) {
             setMenuOpen(false);
             setChatOpen(false);
+            setFaqModalOpen(false);
           }
         }
 
@@ -519,7 +672,39 @@
           }
         });
 
-        // Dismiss popovers & modal on outside click or Escape
+        // FAQ modal open / close
+        const openFaqBtn = document.getElementById('openFaqBtn');
+        const faqModal = document.getElementById('faqModal');
+        const closeFaqBtn = document.getElementById('closeFaqBtn');
+
+        function setFaqModalOpen(isOpen) {
+          faqModal.classList.toggle('hidden', !isOpen);
+          faqModal.classList.toggle('flex', isOpen);
+          if (isOpen) {
+            setMenuOpen(false);
+            setChatOpen(false);
+            setChartModalOpen(false);
+            closeFaqBtn.focus();
+          }
+        }
+
+        openFaqBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setFaqModalOpen(true);
+        });
+
+        closeFaqBtn.addEventListener('click', function () {
+          setFaqModalOpen(false);
+          menuBtn.focus();
+        });
+
+        faqModal.addEventListener('click', function (e) {
+          if (e.target === faqModal) {
+            setFaqModalOpen(false);
+          }
+        });
+
+        // Dismiss popovers & modals on outside click or Escape
         document.addEventListener('click', function (e) {
           if (!menuPopover.contains(e.target) && !menuBtn.contains(e.target)) {
             setMenuOpen(false);
@@ -531,9 +716,17 @@
 
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
+            if (!faqModal.classList.contains('hidden')) {
+              setFaqModalOpen(false);
+              menuBtn.focus();
+              return;
+            }
+            if (!chartModal.classList.contains('hidden')) {
+              setChartModalOpen(false);
+              return;
+            }
             setMenuOpen(false);
             setChatOpen(false);
-            setChartModalOpen(false);
           }
         });
       } catch (err) {
